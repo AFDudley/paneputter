@@ -1,0 +1,13 @@
+[project]
+name = "paneputter"
+version = "0.1.0"
+description = "Tmux pane placement policy — put new panes where they belong"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+paneputter = "paneputter.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
