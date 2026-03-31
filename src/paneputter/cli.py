@@ -272,11 +272,9 @@ def cmd_swap() -> None:
     columns, _ = _find_columns_and_spans(panes)
 
     if len(columns) < 3:
-        print(
-            "error: expected 3+ columns. Run 'paneputter reset' first.",
-            file=sys.stderr,
-        )
-        sys.exit(1)
+        cmd_reset()
+        panes = _list_panes()
+        columns, _ = _find_columns_and_spans(panes)
 
     center_pane = columns[1][0]
     active_id = _active_pane_id()
@@ -373,8 +371,8 @@ def main() -> None:
     args = sys.argv[1:]
 
     if not args:
-        print(__doc__)
-        sys.exit(0)
+        cmd_reset()
+        return
 
     cmd = args[0]
 
